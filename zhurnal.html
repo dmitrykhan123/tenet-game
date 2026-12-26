@@ -1,0 +1,137 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Журнал смены · Тёмный лес</title><style>:root{--bg:#0a0d12;--card:#121821;--line:#243040;--txt:#e8edf3;--dim:#93a1b3;--red:#ff6b5e;--blue:#5cabff;--gold:#f2b84b;--ok:#5fd08a}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+nav a{color:var(--dim);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav a.on{color:var(--txt);background:var(--line)}
+a{color:var(--blue)}
+h1{font-size:28px;line-height:1.2;margin:16px 0 12px}h2{font-size:21px;margin:28px 0 8px}h3{font-size:17px;margin:16px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.grid .card{margin:0}
+.dim{color:var(--dim)}.small{font-size:14px}.err{color:var(--red)}.ok{color:var(--ok)}.warn{color:var(--gold)}
+.red{color:var(--red)}.blue{color:var(--blue)}
+.num,.big{font-variant-numeric:tabular-nums}
+.big{font-size:clamp(56px,17vw,180px);font-weight:700;line-height:1.05}
+.mid{font-size:clamp(22px,4vw,44px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.scroll{overflow-x:auto}
+main:has(#civ),main:has(.host){max-width:1500px}
+#civ td{white-space:nowrap}
+.grid:has(#civ){grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500;font-size:14px}
+pre,.text{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:#0d131b;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;margin:8px 0}
+code{overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:var(--txt);background:#1a2330;border:1px solid #34455a;border-radius:8px;padding:8px 12px;max-width:100%}
+button{cursor:pointer}button:hover{background:#24324a}button:disabled{opacity:.5;cursor:default}
+button.main{background:#1f5fae;border-color:#1f5fae}button.sm{padding:3px 9px;font-size:14px}
+textarea{width:100%;min-height:120px;resize:vertical}
+input.short{width:110px}
+summary{cursor:pointer}
+.digits{display:flex;gap:5px;flex-wrap:wrap}.digits span{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:#16301f;color:var(--ok);font-weight:600}.digits .hit{background:#45201d;color:var(--red)}
+.feed .card{padding:10px 14px}
+.ev{border-left:3px solid var(--line);padding:6px 10px;margin:4px 0}.ev.due{border-color:var(--gold)}.ev.past{opacity:.45}.ev.soon{background:#1d2430}
+.host{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+@media(max-width:900px){.host{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+
+/* Дополнения публичного сайта к сайт/style.css.
+   Светлый лист — как в модулях «Постинформационного перехода», тёмный первый экран — как в презентациях Extrem Corp.
+   Класс night переключает цвета на тёмные для всего, что внутри. */
+:root{color-scheme:light;--paper:#e7e4dc;--bg:#f1efe9;--card:#edebe4;--line:#c6c1b4;--edge:#4c565f;--txt:#1a2430;--dim:#4c565f;
+--red:#a5382b;--blue:#23598f;--gold:#7a5b22;--ok:#3f6b4e;--mark:rgba(201,162,75,.18);--btn:#1a2430;--btn-txt:#f1efe9;
+--serif:"PT Serif",Georgia,"Times New Roman",serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.night{color-scheme:dark;--bg:#0b1017;--card:#121a24;--line:#2a3442;--edge:#46546a;--txt:#f4f1ea;--dim:#a9b1bb;
+--red:#f0705c;--blue:#6aaef0;--gold:#d6ae55;--ok:#7dbb91;--mark:rgba(214,174,85,.14);--btn:#d6ae55;--btn-txt:#14181f;
+background:var(--bg);color:var(--txt)}
+body{background:var(--paper);font-family:"PT Sans","Segoe UI",system-ui,sans-serif;font-size:17px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:0 0 16px}
+h2{font-size:25px;line-height:1.2;margin:36px 0 12px;padding-top:24px;border-top:1px solid var(--edge)}
+h3{font-size:19px;margin:22px 0 6px}
+main{max-width:940px;margin:34px auto;padding:36px 40px 40px;background:var(--bg);border:1px solid var(--edge);outline:1px solid var(--line);outline-offset:6px}
+main p,main li{max-width:70ch}
+footer{max-width:940px;margin:0 auto;padding:0 16px 32px;color:var(--dim);font-size:14px}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.nowrap{white-space:nowrap}
+
+nav{justify-content:safe center;gap:8px;padding:0 12px;background:var(--bg);border-color:var(--line)}
+nav a{padding:13px 10px 11px;border-radius:0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--txt)}
+nav a.on{color:var(--txt);background:none;border-color:var(--gold)}
+nav a:focus-visible{outline-offset:-3px}
+
+.card{border-radius:0;padding:18px 20px}
+#total{border-width:0 0 0 3px;border-color:var(--gold);background:none;padding:2px 0 2px 18px;margin:0 0 24px}
+#total .mid{font-family:var(--serif);font-weight:700;line-height:1.2}
+table{font-size:16px}
+th{color:var(--dim);font-weight:700}
+main table tr:last-child td{border-bottom:0}
+#plan td:first-child{color:var(--gold);font-weight:700}
+pre{background:var(--card);border-radius:0;border-color:var(--line)}
+button,input,textarea{color:var(--txt);background:transparent;border:1px solid var(--edge);border-radius:0}
+button:hover{background:var(--mark)}
+button.main{background:var(--btn);border-color:var(--btn);color:var(--btn-txt)}
+button.main:hover{background:var(--gold);border-color:var(--gold)}
+#print{float:right;margin:4px 0 12px 16px}
+main ul{list-style:none;padding:0}
+main ul li{position:relative;padding:7px 0 7px 26px;border-top:1px solid var(--line)}
+main ul li:first-child{border-top:0}
+main ul li::before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:700}
+
+#block{background:var(--bg);border-color:var(--bg);padding:24px}
+#block .mid{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4vw,34px)}
+#block .big{margin:8px 0 14px;font-size:clamp(56px,15vw,140px)}
+#block h3{margin-top:26px}
+#dues td:first-child{width:7em}
+tr.past{opacity:.5}
+tr.cur{background:var(--mark)}
+#block:fullscreen{display:flex;flex-direction:column;justify-content:center;padding:4vw;border:0;overflow:auto}
+#block:fullscreen .big{font-size:24vw;text-align:center}
+#block:fullscreen #dues{font-size:2.6vh}
+
+/* Первый экран главной страницы */
+.cover{padding:clamp(28px,5vw,60px) 16px 34px;
+background:var(--bg)}
+.cover>*{max-width:1120px;margin-left:auto;margin-right:auto}
+.cover h1{font-family:"PT Sans","Segoe UI",sans-serif;font-size:clamp(30px,8.6vw,84px);line-height:1.04;letter-spacing:-.02em;margin-bottom:14px}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.cover .sub{font-size:clamp(18px,2.2vw,24px);line-height:1.4;color:var(--dim);margin-top:0;margin-bottom:clamp(24px,4vw,44px)}
+
+
+/* Главная иллюстрация: встреча.html. Разрез местности, как на планшете из «Довода»; цвета панели одинаковы на экране и на печати */
+
+@media(max-width:760px){
+main{margin:0;padding:26px 16px 32px;border-width:0 0 1px;outline:0}
+footer{padding-top:18px}
+nav{justify-content:flex-start}
+
+}
+@media(prefers-reduced-motion:reduce){.meet .mv{display:none}.meet .still{display:inline}}
+@media print{
+:root,.night{color-scheme:light;--paper:#fff;--bg:#fff;--card:#fff;--line:#999;--edge:#666;--txt:#000;--dim:#333;--red:#a5382b;--blue:#23598f;--gold:#7a5b22}
+.cover{background:none;padding-top:0}
+main{margin:0;padding:0;border:0;outline:0;max-width:none}
+nav,footer,button{display:none!important}
+table,pre{break-inside:avoid}h2,h3{break-after:avoid}
+}
+
+.tpl{border-top:1px solid var(--line);padding:14px 0}.tpl:first-of-type{border-top:0}
+.tpl h3{margin:0 0 2px}.tpl .row{justify-content:space-between;align-items:flex-start}
+a.q{color:inherit;text-decoration:underline dotted 1px;text-underline-offset:4px}
+</style></head><body><nav class="night"><a href="index.html">Об игре</a><a href="templates.html">Что отправлять</a></nav><main>
+<h1>Журнал смены</h1>
+<p>Обсерватория «Красный берег». Записи дежурных, без правок.</p>
+<h3>День 1</h3><p>Приняли смену. Снег по окна. Чайник работает.</p>
+<h3>День 3</h3><p>Антенну заклинило на 17 градусах. Чинили до утра, помог фен.</p>
+<h3>День 6</h3><p>Приезжали журналисты. Спросили, есть ли жизнь на других планетах. Физик ответил, что и здесь её немного.</p>
+<h3>День 9</h3><p>Звонили из ПСО. Просили «немного успокоить» цифры перед сводкой. Начальник бросил трубку.</p>
+<h3>День 12</h3><p>Сломался чайник. Подозреваем софонов.</p>
+<h3>День 14</h3><p>За ужином спорили, какой будет следующая эра. Повар ставил на стабильную, физик молчал. Потом новичок нашёл <a class="q" href="ery.html">статью в энциклопедии</a>, и повар забрал ставку.</p>
+<h3>День 17</h3><p>Три ночи подряд ловили загадочный сигнал ровно в 19:00. Это микроволновка на кухне.</p>
+<h3>День 21</h3><p>Сдали смену. Новый чайник обещают к весне.</p>
+</main><footer>Учебная игра. Сюжет и персонажи вымышлены, но часть новостей — о реальных событиях. Часть сообщений намеренно вводит в заблуждение.</footer></body></html>
