@@ -104,18 +104,56 @@ background:var(--bg)}
 
 
 /* Главная иллюстрация: встреча.html. Разрез местности, как на планшете из «Довода»; цвета панели одинаковы на экране и на печати */
+.meet{margin-top:0;margin-bottom:0}
+.meet svg{display:block;width:100%;height:auto;--txt:#e9e6de;--dim:#98a19f;--red:#e8604a;--blue:#5fa3e6;--gold:#d6ae55;--soil:#06090c;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.meet svg.defs{position:absolute;width:0;height:0}
+.meet .tall{display:none}
+.meet button{display:block;margin:20px auto 0}
+.meet text{font-size:16px;fill:var(--txt)}.meet .tall text{font-size:13.5px}
+.meet text.name{font-size:20px;font-weight:700;letter-spacing:.08em}.meet .tall text.name{font-size:15px;letter-spacing:.06em}
+.meet text.low{font:13px var(--mono);letter-spacing:.06em;fill:var(--dim)}.meet .tall text.low{font-size:11.5px}
+.meet text.ink{font:13px var(--mono);letter-spacing:.06em;fill:var(--soil)}.meet .tall text.ink{font-size:11px;letter-spacing:0}
+.meet .tall text.act{font-size:12px}
+.meet .end{text-anchor:end}.meet .mid{text-anchor:middle}
+.meet .fR{fill:var(--red)}.meet .fB{fill:var(--blue)}.meet .fG{fill:var(--gold)}
+.meet .sR{stroke:var(--red)}.meet .sB{stroke:var(--blue)}
+.meet .panel{fill:var(--soil)}.meet .soil{fill:var(--soil)}
+.meet .built{fill:none;stroke:var(--soil);stroke-width:2.5}
+.meet .trees{fill:none;stroke:var(--soil);stroke-width:1.5}
+.meet .wave circle{fill:none;stroke:#7d9089;stroke-width:1;opacity:.45}
+.meet .pulse{fill:none;stroke:var(--gold);stroke-width:2}
+.meet .plumb,.meet .zero{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:4 3}.meet .plumb.dark{stroke:var(--soil)}.meet .zero{stroke-dasharray:none}
+.meet .ring{fill:var(--soil);stroke:var(--gold);stroke-width:1.5}
+.meet .side{stroke-width:2}.meet .time{stroke-width:1.5}
+.meet .tick{stroke:#36414a;stroke-width:9;stroke-dasharray:1 23}
+.meet .live{fill:var(--soil);stroke:var(--red);stroke-width:2}
+.meet .seal{stroke:var(--soil);stroke-width:1}
+.meet .man{fill:#06090c;stroke:#06090c;stroke-linecap:round;stroke-linejoin:round}
+.meet .cR{color:#c42a17}.meet .cB{color:#1457b8}
+.meet .still{display:none}
+.meet .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 40px;margin-top:22px;color:var(--dim);line-height:1.45}
+.meet .who b{display:block;font:700 13px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.meet .who .red b{color:var(--red)}.meet .who .blue b{color:var(--blue)}
+.meet .who div{color:var(--dim)}
+.meet .why{max-width:74ch;margin:26px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--gold)}
+.meet .why b{color:var(--gold)}
+.meet:fullscreen{max-width:none;padding:3vh 5vw;background:var(--bg);display:flex;flex-direction:column;justify-content:center}
+.meet:fullscreen svg{max-height:64vh}.meet:fullscreen figcaption{font-size:2.2vh}.meet:fullscreen .who b{font-size:1.8vh}.meet:fullscreen button{display:none}
 
 @media(max-width:760px){
 main{margin:0;padding:26px 16px 32px;border-width:0 0 1px;outline:0}
 footer{padding-top:18px}
 nav{justify-content:flex-start}
 
+.meet .wide,.meet button{display:none}.meet .tall{display:block;max-width:440px;margin:0 auto}
+.meet .who{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.meet .mv{display:none}.meet .still{display:inline}}
 @media print{
 :root,.night{color-scheme:light;--paper:#fff;--bg:#fff;--card:#fff;--line:#999;--edge:#666;--txt:#000;--dim:#333;--red:#a5382b;--blue:#23598f;--gold:#7a5b22}
 .cover{background:none;padding-top:0}
 main{margin:0;padding:0;border:0;outline:0;max-width:none}
+.meet .mv{display:none}.meet .still{display:inline}
 nav,footer,button{display:none!important}
 table,pre{break-inside:avoid}h2,h3{break-after:avoid}
 }

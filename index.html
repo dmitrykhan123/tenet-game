@@ -104,18 +104,56 @@ background:var(--bg)}
 
 
 /* Главная иллюстрация: встреча.html. Разрез местности, как на планшете из «Довода»; цвета панели одинаковы на экране и на печати */
+.meet{margin-top:0;margin-bottom:0}
+.meet svg{display:block;width:100%;height:auto;--txt:#e9e6de;--dim:#98a19f;--red:#e8604a;--blue:#5fa3e6;--gold:#d6ae55;--soil:#06090c;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.meet svg.defs{position:absolute;width:0;height:0}
+.meet .tall{display:none}
+.meet button{display:block;margin:20px auto 0}
+.meet text{font-size:16px;fill:var(--txt)}.meet .tall text{font-size:13.5px}
+.meet text.name{font-size:20px;font-weight:700;letter-spacing:.08em}.meet .tall text.name{font-size:15px;letter-spacing:.06em}
+.meet text.low{font:13px var(--mono);letter-spacing:.06em;fill:var(--dim)}.meet .tall text.low{font-size:11.5px}
+.meet text.ink{font:13px var(--mono);letter-spacing:.06em;fill:var(--soil)}.meet .tall text.ink{font-size:11px;letter-spacing:0}
+.meet .tall text.act{font-size:12px}
+.meet .end{text-anchor:end}.meet .mid{text-anchor:middle}
+.meet .fR{fill:var(--red)}.meet .fB{fill:var(--blue)}.meet .fG{fill:var(--gold)}
+.meet .sR{stroke:var(--red)}.meet .sB{stroke:var(--blue)}
+.meet .panel{fill:var(--soil)}.meet .soil{fill:var(--soil)}
+.meet .built{fill:none;stroke:var(--soil);stroke-width:2.5}
+.meet .trees{fill:none;stroke:var(--soil);stroke-width:1.5}
+.meet .wave circle{fill:none;stroke:#7d9089;stroke-width:1;opacity:.45}
+.meet .pulse{fill:none;stroke:var(--gold);stroke-width:2}
+.meet .plumb,.meet .zero{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:4 3}.meet .plumb.dark{stroke:var(--soil)}.meet .zero{stroke-dasharray:none}
+.meet .ring{fill:var(--soil);stroke:var(--gold);stroke-width:1.5}
+.meet .side{stroke-width:2}.meet .time{stroke-width:1.5}
+.meet .tick{stroke:#36414a;stroke-width:9;stroke-dasharray:1 23}
+.meet .live{fill:var(--soil);stroke:var(--red);stroke-width:2}
+.meet .seal{stroke:var(--soil);stroke-width:1}
+.meet .man{fill:#06090c;stroke:#06090c;stroke-linecap:round;stroke-linejoin:round}
+.meet .cR{color:#c42a17}.meet .cB{color:#1457b8}
+.meet .still{display:none}
+.meet .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 40px;margin-top:22px;color:var(--dim);line-height:1.45}
+.meet .who b{display:block;font:700 13px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.meet .who .red b{color:var(--red)}.meet .who .blue b{color:var(--blue)}
+.meet .who div{color:var(--dim)}
+.meet .why{max-width:74ch;margin:26px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--gold)}
+.meet .why b{color:var(--gold)}
+.meet:fullscreen{max-width:none;padding:3vh 5vw;background:var(--bg);display:flex;flex-direction:column;justify-content:center}
+.meet:fullscreen svg{max-height:64vh}.meet:fullscreen figcaption{font-size:2.2vh}.meet:fullscreen .who b{font-size:1.8vh}.meet:fullscreen button{display:none}
 
 @media(max-width:760px){
 main{margin:0;padding:26px 16px 32px;border-width:0 0 1px;outline:0}
 footer{padding-top:18px}
 nav{justify-content:flex-start}
 
+.meet .wide,.meet button{display:none}.meet .tall{display:block;max-width:440px;margin:0 auto}
+.meet .who{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.meet .mv{display:none}.meet .still{display:inline}}
 @media print{
 :root,.night{color-scheme:light;--paper:#fff;--bg:#fff;--card:#fff;--line:#999;--edge:#666;--txt:#000;--dim:#333;--red:#a5382b;--blue:#23598f;--gold:#7a5b22}
 .cover{background:none;padding-top:0}
 main{margin:0;padding:0;border:0;outline:0;max-width:none}
+.meet .mv{display:none}.meet .still{display:inline}
 nav,footer,button{display:none!important}
 table,pre{break-inside:avoid}h2,h3{break-after:avoid}
 }
@@ -123,8 +161,111 @@ table,pre{break-inside:avoid}h2,h3{break-after:avoid}
 .tpl{border-top:1px solid var(--line);padding:14px 0}.tpl:first-of-type{border-top:0}
 .tpl h3{margin:0 0 2px}.tpl .row{justify-content:space-between;align-items:flex-start}
 a.q{color:inherit;text-decoration:underline dotted 1px;text-underline-offset:4px}
-</style></head><body><nav class="night"><a href="index.html" class=on>Об игре</a><a href="templates.html">Что отправлять</a></nav><header class="cover night"><h1>Тёмный лес / <em>Довод</em></h1><p class="sub">Игра о решениях, которые нельзя отменить. 26 декабря, 11:00</p></header><main>
-<div class="card" id="total"></div>
+</style></head><body><nav class="night"><a href="index.html" class=on>Об игре</a><a href="templates.html">Что отправлять</a></nav><header class="cover night"><h1>Тёмный лес / <em>Довод</em></h1><p class="sub">Игра о решениях, которые нельзя отменить. 26 декабря, 11:00</p>
+<figure class="meet">
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5b4ac"/><stop offset="1" stop-color="#7d9089"/></linearGradient>
+<linearGradient id="tun"><stop offset="0" stop-color="#7d9089"/><stop offset=".5" stop-color="#53635f"/><stop offset="1" stop-color="#7d9089"/></linearGradient>
+<clipPath id="hW"><path d="M396,240C424,226 440,212 466,194C496,174 528,166 566,163C624,158 690,168 728,182C752,191 757,206 750,218C744,228 742,234 746,240Z"/></clipPath>
+<clipPath id="hT"><path d="M92,224C112,212 128,190 150,180C172,170 214,168 240,178C258,185 262,198 257,208C253,216 256,220 260,224Z"/></clipPath>
+<marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="fR" d="M0,1L10,5L0,9z"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="fB" d="M0,1L10,5L0,9z"/></marker>
+<g id="top"><circle cx=".9" cy="-21.6" r="1.7" stroke="none"/><path d="M-1.9,-21.4C-2,-25.4 3.6,-25.6 3.8,-22L3.9,-21.6H.4L-.4,-20.6H-1.8Z" stroke="none"/><path d="M.2,-18L-.3,-11.6" fill="none" stroke-width="3.7"/><rect x="-5.7" y="-19" width="3.5" height="7.6" rx=".7" stroke="none"/><path d="M.6,-17.6L2.9,-13.9L6.6,-14.6" fill="none" stroke-width="1.6"/><path d="M.9,-17.1L2.5,-14.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt"/></g>
+<path id="l1" d="M-.3,-11.4L2.6,-6L3.4,-.7H5M-.3,-11.4L-1.9,-5.8L-5.2,-1.2" fill="none" stroke-width="2"/>
+<path id="l2" d="M-.3,-11.4L.9,-5.8L.3,-.7H1.9M-.3,-11.4L-.3,-6L-3,-3.2" fill="none" stroke-width="2"/>
+<g id="man"><use href="#top"/><use href="#l1"/></g>
+<g id="walk"><use href="#top"/><use href="#l1"><animate attributeName="opacity" values="1;0" calcMode="discrete" dur=".9s" repeatCount="indefinite"/></use><use href="#l2" opacity="0"><animate attributeName="opacity" values="0;1" calcMode="discrete" dur=".9s" repeatCount="indefinite"/></use></g>
+<path id="rope" d="M-1,-12Q-12,-7.5 -23,-12" fill="none" stroke-width=".7"/>
+<path id="rod" d="M6.8,-21V-.6" fill="none" stroke-width=".9"/>
+<g id="ship" fill="#0a0f13"><path d="M0,1L62,-7L118,-11L146,-23H160L159,-12L204,-10L221,-5V6L200,10L148,12L138,22H126L114,12L60,8Z"/><path d="M34,1H214M118,-11L124,1L114,12M159,-12V11M180,-11V10M62,-7V8" fill="none" stroke="#5c6d69" stroke-width=".7"/><path d="M222.5,-4V5" stroke="#1457b8" stroke-width="3"/></g>
+<clipPath id="kW"><rect x="0" y="76" width="1100" height="194"/></clipPath><clipPath id="kT"><rect x="0" y="108" width="360" height="142"/></clipPath>
+<g id="earth"><circle r="100" fill="#dfe8e2" fill-opacity=".4"/><path d="M12,-99L8,-98L4,-96L0,-93M-4,-100L-3,-98L-1,-96L-0,-93M-25,-97L-19,-97L-13,-97L-6,-95L-0,-93M-62,-78L-54,-83L-46,-87L-38,-90L-29,-93L-19,-94L-10,-94L-0,-93M-94,34L-97,24L-98,15L-99,5L-98,-5L-97,-14L-94,-24L-90,-33L-86,-42L-80,-50L-74,-58L-66,-65L-58,-72L-50,-78L-40,-83L-31,-87L-21,-90L-10,-92L-0,-93M-46,89L-53,84L-59,79L-64,73L-68,66L-72,59L-75,51L-77,42L-78,33L-79,23L-78,13L-77,3L-75,-7L-72,-17L-68,-26L-64,-36L-59,-45L-53,-53L-46,-61L-39,-69L-32,-75L-24,-81L-16,-86L-8,-90L-0,-93M-15,99L-19,98L-22,95L-25,92L-28,88L-30,83L-32,76L-34,69L-36,62L-37,53L-37,44L-37,35L-37,25L-37,15L-36,4L-34,-6L-32,-16L-30,-26L-28,-36L-25,-46L-22,-55L-19,-63L-15,-71L-12,-77L-8,-83L-4,-89L-0,-93M6,100L7,99L8,97L9,94L10,90L11,85L12,78L13,72L13,64L14,56L14,47L14,37L14,27L14,17L13,7L13,-4L12,-14L11,-24L10,-34L9,-44L8,-53L7,-62L6,-70L4,-77L3,-83L1,-88L0,-93M31,95L36,92L41,89L46,84L50,78L53,72L56,65L59,57L60,48L61,39L62,30L61,20L60,10L59,-1L56,-11L53,-21L50,-31L46,-40L41,-49L36,-58L31,-66L25,-73L19,-79L13,-85L6,-89L0,-93M69,72L75,66L80,59L85,51L88,42L91,33L92,24L93,14L92,4L91,-6L88,-15L85,-25L80,-34L75,-43L69,-52L62,-60L54,-67L46,-73L38,-79L29,-84L19,-88L10,-91L0,-93M90,-42L86,-51L80,-59L74,-66L66,-72L58,-78L50,-83L40,-87L31,-90L21,-92L10,-93L0,-93M39,-92L32,-94L24,-95L16,-95L8,-95L0,-93M-32,95L-28,96L-23,97L-19,98L-14,98L-9,99L-3,99L2,99L7,99L12,98L17,98L22,97L26,96L31,95L35,94M-84,54L-81,57L-78,61L-73,64L-68,66L-62,69L-56,71L-48,73L-41,75L-32,76L-24,78L-15,78L-6,79L3,79L12,78L21,78L30,77L38,76L46,74L53,72L60,70L66,67L72,65L76,62L80,59L83,55M-100,1L-99,5L-97,9L-94,13L-90,16L-85,20L-79,23L-72,26L-64,29L-56,31L-47,33L-37,35L-28,36L-17,37L-7,37L3,37L14,37L24,36L34,35L44,34L53,32L62,30L69,27L77,24L83,21L88,18L93,14L96,10L98,7L100,3M-85,-52L-86,-49L-87,-45L-86,-42L-84,-39L-81,-35L-78,-32L-73,-29L-68,-26L-62,-24L-56,-22L-48,-19L-41,-18L-32,-16L-24,-15L-15,-14L-6,-14L3,-14L12,-14L21,-15L30,-16L38,-17L46,-19L53,-21L60,-23L66,-26L72,-28L76,-31L80,-34L83,-37L85,-41L86,-44L87,-47L86,-51M-38,-92L-41,-91L-44,-89L-46,-87L-48,-85L-49,-84L-50,-82L-50,-80L-50,-78L-49,-76L-47,-74L-45,-72L-42,-70L-39,-69L-36,-67L-32,-66L-28,-65L-23,-64L-19,-63L-14,-62L-9,-62L-3,-62L2,-62L7,-62L12,-62L17,-63L22,-63L26,-64L31,-66L35,-67L38,-68L41,-70L44,-72L46,-73L48,-75L49,-77L50,-79L50,-81L50,-83L49,-85L47,-87L45,-89L42,-90L39,-92L36,-93" fill="none" stroke="#06090c" stroke-width=".6" stroke-opacity=".45"/><path d="M-60.8,4.1L-57.5,-5.7L-45.9,-18.8L-38.2,-26.9L-26.0,-27.5L-16.6,-26.5L-15.9,-20.5L-3.0,-15.7L4.4,-17.4L14.9,-16.1L18.5,-9.4L24.3,2.3L29.8,10.4L35.1,15.8L47.4,12.8L43.7,25.5L34.2,38.4L29.0,46.9L29.8,58.4L21.1,66.0L20.6,71.1L15.2,77.2L7.2,82.8L-4.3,83.3L-10.9,75.2L-16.6,62.4L-15.5,49.5L-22.5,38.1L-22.4,29.9L-30.7,25.7L-43.7,25.5L-49.8,25.1L-56.8,17.5ZM-41.1,-30.2L-37.7,-39.7L-28.1,-39.6L-29.3,-46.4L-21.5,-49.9L-14.2,-53.6L-12.3,-57.9L-11.2,-53.4L-1.0,-54.5L1.8,-60.2L7.0,-61.7L7.8,-69.7L15.2,-70.6L20.0,-74.8L23.0,-80.4L24.8,-82.9L22.0,-88.6L27.6,-89.1L48.7,-84.5L75.4,-64.6L85.8,-50.9L93.9,-30.5L97.7,-11.6L95.3,-13.3L92.4,-17.8L86.0,-21.7L81.9,-4.8L81.1,8.4L73.9,-6.2L64.1,-15.2L51.6,-13.1L40.7,-17.7L38.0,-17.2L43.9,-9.5L50.7,-11.0L55.8,-7.0L48.1,5.6L34.9,13.2L27.3,0.2L19.9,-11.3L17.8,-16.3L19.6,-25.1L8.3,-26.0L5.3,-31.0L1.4,-25.9L-3.9,-32.6L-11.0,-40.2L-5.3,-31.0L-8.2,-27.7L-15.0,-38.0L-23.8,-37.3L-29.1,-31.4L-36.7,-27.5ZM-14.6,-59.5L-13.7,-65.0L-5.2,-72.1L1.7,-75.5L12.1,-71.4L7.8,-69.7L7.0,-61.7L0.9,-61.6L2.2,-68.2L-3.3,-64.3L-4.7,-57.4L-8.9,-55.5L-9.8,-60.5ZM-29.2,-49.6L-22.6,-50.0L-22.5,-53.1L-22.1,-61.3L-25.6,-59.7L-24.8,-55.1ZM34.0,70.7L38.3,70.0L45.3,55.9L35.6,61.7ZM-46.0,-73.0L-23.8,-77.9L-10.5,-87.2L-15.2,-90.3L-34.9,-83.5ZM-95.1,11.6L-83.4,30.0L-84.1,43.0L-83.7,53.5L-78.7,61.7L-72.6,68.8L-74.8,66.4L-99.9,-4.6ZM7.8,-34.4L10.9,-41.0L18.8,-43.3L24.2,-35.7L16.7,-34.9ZM29.9,-41.6L35.8,-44.4L42.3,-30.4L37.5,-29.4L32.6,-37.0Z" fill="#06090c" fill-opacity=".75" fill-rule="evenodd"/><circle r="100" fill="none" stroke="#06090c" stroke-width="1.2"/></g>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1100 392" role="img" aria-label="Разрез местности. Событие в центре, под холмом, уже произошло. Слева к нему идёт экстремальная команда Красных, справа, из будущего, навстречу идут Синие. Над Синими к Земле приближается корабль Трисоляриса. Слева вдали видна Земля.">
+<rect class="panel" width="1100" height="392"/>
+<rect x="0" y="76" width="1100" height="194" fill="url(#sky)"/>
+<g class="earth" clip-path="url(#kW)" opacity=".34"><use href="#earth" transform="translate(78 150) scale(.86)"/></g>
+<g opacity=".5"><use href="#ship" transform="translate(716 112) scale(.26)"/><use href="#ship" transform="translate(1030 186) scale(.24)"/></g>
+<g class="still"><use href="#ship" x="812" y="150"/></g>
+<g class="mv"><g><animateTransform attributeName="transform" type="translate" values="862 150;790 150;790 150" keyTimes="0;.9;1" dur="12s" repeatCount="indefinite"/><use href="#ship"/></g></g>
+<path class="built" d="M56,270V250H74V270M122,270V250H140V270M188,270V250H206V270M930,270V250H948V270M1010,270V250H1028V270"/>
+<path class="built" d="M340,270V259M349,270V259M358,270V259M367,270V259M376,270V259M385,270V259"/>
+<rect x="396" y="239" width="350" height="31" fill="url(#tun)"/>
+<path class="trees" d="M412.0,235.0V225.4M414.1,233.6V225.1M417.2,231.5V223.2M420.1,229.5V216.4M423.4,227.3V216.0M426.5,225.1V209.4M428.4,223.9V214.1M430.4,222.5V207.8M433.7,220.3V205.6M435.6,219.0V208.7M438.2,217.2V208.8M440.0,216.0V203.5M443.1,213.7V202.3M446.3,211.4V196.4M448.5,209.8V198.7M450.9,208.0V199.5M452.9,206.6V192.9M454.7,205.2V194.3M457.8,203.0V194.3M463.5,198.8V185.2M468.0,196.0V187.3M470.0,194.9V184.1M473.2,193.2V179.0M476.5,191.5V180.7M479.0,190.1V181.8M480.9,189.1V176.9M484.3,187.3V172.8M486.8,186.0V171.5M491.2,183.7V172.3M493.1,182.7V173.9M497.7,180.2V168.8M499.5,179.3V167.3M500.0,179.0V166.6M505.8,177.3V166.8M507.8,176.7V160.8M510.3,175.9V162.3M512.9,175.1V161.3M518.2,173.5V165.0"/>
+<path class="soil" d="M396,240C424,226 440,212 466,194C496,174 528,166 566,163C624,158 690,168 728,182C752,191 757,206 750,218C744,228 742,234 746,240Z"/>
+<g clip-path="url(#hW)"><g class="wave"><circle cx="550" cy="255" r="32"/><circle cx="550" cy="255" r="50"/><circle cx="550" cy="255" r="68"/><circle cx="550" cy="255" r="86"/></g>
+<circle class="pulse mv" cx="550" cy="255" r="10" opacity="0"><animate attributeName="r" values="10;10;150" keyTimes="0;.88;1" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.875;.88;1" dur="12s" repeatCount="indefinite"/></circle></g>
+<path class="plumb dark" d="M550,76V163"/><path class="plumb" d="M550,166V244"/>
+<path class="sR side" d="M0,271H538"/><path class="sB side" d="M562,271H1100"/>
+<circle class="ring" cx="550" cy="255" r="9"/><circle class="fG" cx="550" cy="255" r="4.5"/>
+<g class="still">
+<g class="man cR" transform="translate(318 270)"><use href="#rope"/><use href="#rope" x="-22"/><use href="#rope" x="-44"/><use href="#rope" x="-66"/><use href="#rod"/><use href="#man"/><use href="#man" x="-22"/><use href="#man" x="-44"/><use href="#man" x="-66"/><use href="#man" x="-88"/></g>
+<g class="man cB" transform="translate(790 270) scale(-1 1)"><use href="#man"/><use href="#man" x="-22"/><use href="#man" x="-44"/><use href="#man" x="-66"/><use href="#man" x="-88"/></g>
+</g>
+<g class="mv"><g><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.9;.96;1" dur="12s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="translate" values="150 270;530 270;530 270" keyTimes="0;.88;1" dur="12s" repeatCount="indefinite"/><g class="man cR"><use href="#rope"/><use href="#rope" x="-22"/><use href="#rope" x="-44"/><use href="#rope" x="-66"/><use href="#rod"/><use href="#walk"/><use href="#walk" x="-22"/><use href="#walk" x="-44"/><use href="#walk" x="-66"/><use href="#walk" x="-88"/></g></g>
+<g><animateTransform attributeName="transform" type="translate" values="950 270;570 270;570 270" keyTimes="0;.88;1" dur="12s" repeatCount="indefinite"/><g class="man cB" transform="scale(-1 1)"><use href="#walk"/><use href="#walk" x="-22"/><use href="#walk" x="-44"/><use href="#walk" x="-66"/><use href="#walk" x="-88"/></g></g>
+</g></g>
+<text class="name fR" x="24" y="33">КРАСНЫЕ</text><text x="24" y="58">экстремальная команда, идёт из настоящего</text>
+<text class="name fG mid" x="550" y="33">СОБЫТИЕ УЖЕ ПРОИЗОШЛО</text><text class="mid" x="550" y="58">запись о нём есть в хронике</text>
+<text class="name fB end" x="1076" y="33">СИНИЕ</text><text class="end" x="1076" y="58">идут из будущего, прочли хронику</text>
+<text class="ink end" x="1076" y="104">флот Трисоляриса</text>
+<path class="tick" d="M24,306H1077"/>
+<path class="sR time" d="M24,306H534" marker-end="url(#aR)"/><path class="sB time" d="M1076,306H566" marker-end="url(#aB)"/>
+<path class="zero" d="M550,284V328"/>
+<g class="live"><circle cx="150" cy="306" r="5"/><circle cx="270" cy="306" r="5"/><circle cx="390" cy="306" r="5"/></g>
+<g class="fB seal"><rect x="945" y="301" width="10" height="10"/><rect x="825" y="301" width="10" height="10"/><rect x="705" y="301" width="10" height="10"/></g>
+<text class="mid" x="150" y="336">ставка</text><text class="mid" x="270" y="336">договор</text><text class="mid" x="390" y="336">удар</text>
+<text class="mid" x="950" y="336">приказ</text><text class="mid" x="830" y="336">проверка</text><text class="mid" x="710" y="336">послание</text>
+<text class="low" x="24" y="372">сейчас</text><text class="low mid" x="550" y="372">здесь команды встретятся</text><text class="low end" x="1076" y="372">после события</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 360 352" role="img" aria-label="Разрез местности. Событие в центре, под холмом, уже произошло. Слева к нему идёт экстремальная команда Красных, справа, из будущего, навстречу идут Синие. Над Синими к Земле приближается корабль Трисоляриса. Слева вдали видна Земля.">
+<rect class="panel" width="360" height="352"/>
+<rect x="0" y="108" width="360" height="142" fill="url(#sky)"/>
+<g class="earth" clip-path="url(#kT)" opacity=".34"><use href="#earth" transform="translate(36 158) scale(.46)"/></g>
+<g class="still"><use href="#ship" transform="translate(238 148) scale(.48)"/></g>
+<g class="mv"><g><animateTransform attributeName="transform" type="translate" values="252 148;228 148;228 148" keyTimes="0;.9;1" dur="12s" repeatCount="indefinite"/><use href="#ship" transform="scale(.48)"/></g></g>
+<path class="built" d="M10,250V235H22V250M34,250V235H46V250M320,250V235H332V250"/>
+<rect x="92" y="223" width="168" height="27" fill="url(#tun)"/>
+<path class="trees" d="M104.0,220.0V211.9M109.9,214.9V207.4M112.0,213.0V205.3M117.8,207.9V198.2M120.8,205.3V193.3M122.7,203.6V196.0M125.7,201.0V193.2M128.0,199.0V189.4M131.1,196.7V188.1M133.3,195.1V186.8M136.2,193.1V183.2M140.9,189.6V182.3M142.8,188.2V179.7M145.6,186.2V178.1M147.8,184.6V174.1M149.6,183.3V172.5M151.8,182.5V175.0M156.9,181.0V170.2M160.2,180.1V172.7M162.6,179.4V169.0"/>
+<path class="soil" d="M92,224C112,212 128,190 150,180C172,170 214,168 240,178C258,185 262,198 257,208C253,216 256,220 260,224Z"/>
+<g clip-path="url(#hT)"><g class="wave"><circle cx="180" cy="237" r="26"/><circle cx="180" cy="237" r="40"/><circle cx="180" cy="237" r="54"/></g>
+<circle class="pulse mv" cx="180" cy="237" r="8" opacity="0"><animate attributeName="r" values="8;8;84" keyTimes="0;.88;1" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.875;.88;1" dur="12s" repeatCount="indefinite"/></circle></g>
+<path class="plumb dark" d="M180,108V172"/><path class="plumb" d="M180,174V227"/>
+<path class="sR side" d="M0,251H170"/><path class="sB side" d="M190,251H360"/>
+<circle class="ring" cx="180" cy="237" r="8"/><circle class="fG" cx="180" cy="237" r="4"/>
+<g class="still">
+<g class="man cR" transform="translate(98 250) scale(.9)"><use href="#rope"/><use href="#rope" x="-22"/><use href="#rod"/><use href="#man"/><use href="#man" x="-22"/><use href="#man" x="-44"/></g>
+<g class="man cB" transform="translate(268 250) scale(-.9 .9)"><use href="#man"/><use href="#man" x="-22"/><use href="#man" x="-44"/></g>
+</g>
+<g class="mv"><g><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.9;.96;1" dur="12s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="translate" values="50 250;162 250;162 250" keyTimes="0;.88;1" dur="12s" repeatCount="indefinite"/><g class="man cR" transform="scale(.9)"><use href="#rope"/><use href="#rope" x="-22"/><use href="#rod"/><use href="#walk"/><use href="#walk" x="-22"/><use href="#walk" x="-44"/></g></g>
+<g><animateTransform attributeName="transform" type="translate" values="310 250;198 250;198 250" keyTimes="0;.88;1" dur="12s" repeatCount="indefinite"/><g class="man cB" transform="scale(-.9 .9)"><use href="#walk"/><use href="#walk" x="-22"/><use href="#walk" x="-44"/></g></g>
+</g></g>
+<text class="name fR" x="10" y="22">КРАСНЫЕ</text><text x="10" y="42">экстремальная</text><text x="10" y="59">команда</text>
+<text class="name fB end" x="350" y="22">СИНИЕ</text><text class="end" x="350" y="42">идут из будущего,</text><text class="end" x="350" y="59">прочли хронику</text>
+<text class="name fG mid" x="180" y="94">СОБЫТИЕ УЖЕ ПРОИЗОШЛО</text>
+<text class="ink end" x="350" y="126">флот Трисоляриса</text>
+<path class="sR time" d="M10,280H168" marker-end="url(#aR)"/><path class="sB time" d="M350,280H192" marker-end="url(#aB)"/>
+<path class="zero" d="M180,264V296"/>
+<g class="live"><circle cx="34" cy="280" r="4.5"/><circle cx="88" cy="280" r="4.5"/><circle cx="136" cy="280" r="4.5"/></g>
+<g class="fB seal"><rect x="321" y="275" width="10" height="10"/><rect x="267" y="275" width="10" height="10"/><rect x="209" y="275" width="10" height="10"/></g>
+<text class="act mid" x="34" y="306">ставка</text><text class="act mid" x="88" y="306">договор</text><text class="act mid" x="136" y="306">удар</text>
+<text class="act mid" x="326" y="306">приказ</text><text class="act mid" x="272" y="306">проверка</text><text class="act mid" x="212" y="306">послание</text>
+<text class="low" x="10" y="338">сейчас</text><text class="low end" x="350" y="338">после события</text>
+</svg>
+<figcaption><div class="who">
+<div class="red"><b>Красные</b>Не знают, чем всё кончится. У каждого их решения есть срок.</div>
+<div><b>Событие</b>Три ответа записаны в хронике ещё до игры. В финале её откроют для всех.</div>
+<div class="blue"><b>Синие</b>Прочли хронику дня, но ход в «Эрах» сдают раньше всех. Менять его дорого, а в хронике есть ложь.</div>
+</div>
+<p class="why"><b>Легенда.</b> К Земле летит флот Трисоляриса. Обе команды — земляне, и навстречу флоту они идут своими действиями: разоблачают фейки, держат договоры, бьют по флоту. От этого зависит, выстоит ли Земля.</p></figcaption>
+<button class="sm" onclick="this.closest('figure').requestFullscreen()">На весь экран</button>
+</figure>
+
+</header><main>
 <p>2027 год. Обсерватория <a class="q" href="observatoriya.html">«Красный берег»</a> приняла сигнал из космоса, и с тех пор новости противоречат друг другу, а прогнозы ломаются.
 Планетарный совет обороны (ПСО) выделил деньги двум командам. Вам решать, куда их вложить, чему верить и кому доверять.</p>
 <p>Ссылку на общий чат даст ведущий. Всё, что нужно писать по ходу игры, собрано на странице <a href="templates.html">«Что отправлять»</a>.</p>
@@ -226,122 +367,24 @@ a.q{color:inherit;text-decoration:underline dotted 1px;text-underline-offset:4px
 <p>Процент берётся только от денег, Нанонить не трогаем.</p>
 <p><b>Что делать остальным.</b> До ответа Держателя — убеждать его в общем чате. После ответа — посчитать шанс и решить, ставить ли на удар. Каждая опасная цифра — это 10 %. Пример: опасны цифры от 0 до 6, шанс удара 70 %. Ставка БУДЕТ на уровне 1 окупается при шансе больше 60 %, значит, она выгодна. Держатель включил автозапуск — опасных цифр уже четыре, шанс 40 %, и та же ставка невыгодна.</p>
 <h2>Расписание</h2>
-<p class="dim">Время плановое. Каждый раунд ведущий запускает отдельно, сроки считаются от его начала.</p>
-<div id="plan"></div>
+<p class="dim">Каждый раунд ведущий запускает вручную, сроки считаются от его начала. Сколько осталось, видно на экране.</p>
+<div id="plan" class="scroll"><table>
+<tr><td class="num nowrap">5 мин</td><td><b>Сбор и явка</b><div class="dim small">Собираемся и делимся на две команды.</div></td></tr>
+<tr><td class="num nowrap">8 мин</td><td><b>Правила и пролог</b><div class="dim small">Узнаём, чем владеют команды и как побеждают. Выбираем названия.</div></td></tr>
+<tr><td class="num nowrap">6 мин</td><td><b>Аукцион турникета</b><div class="dim small">Команды закрыто торгуются за право узнать будущее. Победитель становится Синими.</div></td></tr>
+<tr><td class="num nowrap">33 мин</td><td><b>Такт 1 · Эры</b><div class="dim small">Куда вложить ресурсы, если неизвестно, какая наступит эра.</div></td></tr>
+<tr><td class="num nowrap">32 мин</td><td><b>Такт 2 · Цена Нанонити</b><div class="dim small">Продать Нанонить или держать, если часть новостей о ней ложна.</div></td></tr>
+<tr><td class="num nowrap">10 мин</td><td><b>Перерыв</b></td></tr>
+<tr><td class="num nowrap">42 мин</td><td><b>Такт 3 · Живой эфир</b><div class="dim small">Три раунда ставок на то, что происходит прямо сейчас: биткоин, новости, погода.</div></td></tr>
+<tr><td class="num nowrap">10 мин</td><td><b>Перерыв</b></td></tr>
+<tr><td class="num nowrap">40 мин</td><td><b>Такт 4 · Тёмная битва</b><div class="dim small">Два залпа. В каждом можно ударить, закрыться щитом или ждать.</div></td></tr>
+<tr><td class="num nowrap">29 мин</td><td><b>Такт 5 · Держатель Меча</b><div class="dim small">Группа выбирает одного человека и доверяет ему решение за всех.</div></td></tr>
+<tr><td class="num nowrap">27 мин</td><td><b>Финал · Вскрытие стен</b><div class="dim small">Открываем всё, что было закрыто, и называем победителей.</div></td></tr>
+</table></div>
 <h2>Вопросы и ответы</h2>
 <h3>Когда ходят Синие?</h3><p>Ход в «Эрах» они сдают раньше Красных, на 12-й минуте. Во всех остальных тактах сроки у команд одинаковые.</p>
 <h3>Что значит проверить строку хроники?</h3><p>Синие пишут ведущему номер строки. Он отвечает «совпадает» или «не совпадает», но правильный ответ не называет. Проверка одна на всю игру.</p>
 <h3>Какую цену биткоина брать?</h3><p>Binance, BTCUSDT, минутный график, число «Закрыть». Нужна последняя цифра до запятой. Минута — следующая за сообщением.</p>
 <h3>Сработает ли Меч сам?</h3><p>Только если Держатель заранее включил автозапуск. Иначе он решает во время удара, за 60 секунд.</p>
 <h3>Почему ответ об автозапуске виден всем?</h3><p>Угроза останавливает, только если о ней знают.</p>
-</main><footer>Учебная игра. Сюжет и персонажи вымышлены, но часть новостей — о реальных событиях. Часть сообщений намеренно вводит в заблуждение.</footer><script>const GAME={"key": "первая_игра", "start": 1798272000, "end": 1798288200, "blocks": [{"id": "1-0", "title": "Сбор и явка", "about": "Собираемся и делимся на две команды.", "start": 1798272000, "len": 300, "dues": []}, {"id": "1-1", "title": "Правила и пролог", "about": "Узнаём, чем владеют команды и как побеждают. Выбираем названия.", "start": 1798272420, "len": 480, "dues": []}, {"id": "1-2", "title": "Аукцион турникета", "about": "Команды закрыто торгуются за право узнать будущее. Победитель становится Синими.", "start": 1798272960, "len": 360, "dues": []}, {"id": "1-3", "title": "Такт 1 · Эры", "about": "Куда вложить ресурсы, если неизвестно, какая наступит эра.", "start": 1798273380, "len": 1980, "dues": []}, {"id": "1-4", "title": "Такт 2 · Цена Нанонити", "about": "Продать Нанонить или держать, если часть новостей о ней ложна.", "start": 1798275630, "len": 1920, "dues": []}, {"id": "1-5", "title": "Перерыв", "about": "", "start": 1798277820, "len": 600, "dues": []}, {"id": "1-6", "title": "Такт 3 · Живой эфир", "about": "Три раунда ставок на то, что происходит прямо сейчас: биткоин, новости, погода.", "start": 1798278420, "len": 2520, "dues": []}, {"id": "1-7", "title": "Перерыв", "about": "", "start": 1798281120, "len": 600, "dues": []}, {"id": "1-8", "title": "Такт 4 · Тёмная битва", "about": "Два залпа. В каждом можно ударить, закрыться щитом или ждать.", "start": 1798281720, "len": 2400, "dues": []}, {"id": "1-9", "title": "Такт 5 · Держатель Меча", "about": "Группа выбирает одного человека и доверяет ему решение за всех.", "start": 1798284450, "len": 1740, "dues": []}, {"id": "1-10", "title": "Финал · Вскрытие стен", "about": "Открываем всё, что было закрыто, и называем победителей.", "start": 1798286400, "len": 1620, "dues": []}]};
-// Общий тайминг идёт по плану и часам, отсчёт блока — от нажатия кнопки. Сервера нет, состояние — в этом браузере.
-const $ = id => document.getElementById(id), KEY = 'tenetPublic:' + GAME.key, B = GAME.blocks;
-const now = () => Date.now() / 1000;
-const p2 = n => String(n).padStart(2, '0');
-const span = s => { s = Math.max(0, Math.ceil(s)); const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24;
-  return (d ? d + ' д ' : '') + (d || h ? h + ':' : '') + p2(Math.floor(s / 60) % 60) + ':' + p2(s % 60) };
-const clock = t => new Date(t * 1000).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' });
-const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e };
-
-// S = {id, end} — отсчёт идёт; {id, rest} — пауза
-let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY)) || {} } catch { }
-let sel = Math.max(0, B.findIndex(b => b.id === S.id)), prev = null, audio = null;
-const active = () => S.end != null || S.rest != null;
-const left = () => S.end != null ? S.end - now() : S.rest;
-const save = s => { S = s; prev = null; try { localStorage.setItem(KEY, JSON.stringify(S)) } catch { } tick() };
-
-function beep(f, len) {
-  if (!audio) return;
-  const o = audio.createOscillator(), g = audio.createGain();
-  o.frequency.value = f; g.gain.value = .25; o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + len);
-}
-function sound() { const A = window.AudioContext || window.webkitAudioContext; if (A && !audio) audio = new A(); if (audio) audio.resume() }
-
-function start(i) {
-  if (S.end != null && left() > 0 && !confirm('Сейчас идёт отсчёт «' + B[sel].title + '». Остановить его и начать «' + B[i].title + '»?')) return;
-  sound(); sel = i; save({ id: B[i].id, end: now() + B[i].len }); scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function planNow() { const t = now(); let i = -1; B.forEach((b, k) => { if (b.start <= t) i = k }); return t < GAME.end ? i : -1 }
-
-function total() {
-  const t = now(), box = $('total'), i = planNow();
-  let head, big, note = '';
-  if (t < GAME.start) { head = 'До начала игры'; big = span(GAME.start - t) }
-  else if (t < GAME.end) { head = 'До конца игры по плану'; big = span(GAME.end - t); note = 'По плану сейчас: ' + B[i].title }
-  else { head = 'Общий тайминг'; big = 'Игра завершена' }
-  if ($('block') && active()) {
-    // конец игры, если остальные блоки пройдут по плану; на репетиции в другой день не показываем
-    const b = B[sel], est = t + Math.max(0, left()) + GAME.end - b.start - b.len, late = Math.round((est - GAME.end) / 60);
-    if (Math.abs(late) < 180) {
-      if (t >= GAME.end) { head = 'До конца игры'; big = span(est - t) }
-      note = 'Закончим примерно в ' + clock(est) + (late > 0 ? ', позже плана на ' + late + ' мин' : late < 0 ? ', раньше плана на ' + -late + ' мин' : ', по плану');
-    }
-  }
-  box.replaceChildren(el('div', head, 'dim'), el('div', big, 'mid num'), el('div', note, 'dim'));
-}
-
-function plan() {
-  const table = el('table'), timer = !!$('block');
-  B.forEach((b, i) => {
-    const r = el('tr'), name = el('td');
-    name.append(el('b', b.title)); if (b.about) name.append(el('div', b.about, 'dim small'));
-    r.append(el('td', clock(b.start), 'num'), name, el('td', Math.round(b.len / 60) + ' мин', 'num nowrap'));
-    if (timer) { const c = el('td'), k = el('button', 'Запустить', 'sm'); k.onclick = () => start(i); c.append(k); r.append(c) }
-    table.append(r);
-  });
-  $('plan').replaceChildren(table);
-}
-
-function block() {
-  const b = B[sel], on = active(), l = on ? left() : b.len, passed = b.len - l;
-  $('name').textContent = b.title;
-  $('state').textContent = S.rest != null ? 'Пауза' : !on ? 'Не запущен' : l > 0 ? 'Идёт' : 'Время вышло';
-  $('left').textContent = l > 0 ? span(l) : '+' + span(-l);
-  $('left').className = 'big' + (on && l <= 60 ? ' err' : on && l <= 180 ? ' warn' : '');
-  const next = on && l <= 0 && S.end != null && B[sel + 1];
-  $('go').textContent = !on ? 'Запустить' : next ? 'Начать: ' + next.title : S.rest != null ? 'Продолжить' : 'Пауза';
-  $('go').hidden = on && l <= 0 && S.end != null && !next;
-  $('minus').disabled = $('plus').disabled = $('reset').disabled = !on;
-  const t = el('table');
-  for (const x of b.dues) {
-    const r = el('tr', null, passed >= x.at ? 'past' : ''), rest = x.at - passed;
-    r.append(el('td', rest > 0 ? span(rest) : 'срок вышел', 'num nowrap'), el('td', (x.who ? x.who + ': ' : '') + x.what), el('td', x.where, 'dim'));
-    t.append(r);
-  }
-  $('dues').replaceChildren(...(b.dues.length ? [el('h3', 'Сроки в этом блоке'), t] : []));
-  if (S.end != null) {
-    if (prev != null && prev > 60 && l <= 60) beep(660, .4);
-    if (prev != null && prev > 0 && l <= 0) beep(440, 1);
-    prev = l;
-  }
-}
-
-function tick() {
-  total();
-  const cur = $('block') && active() ? sel : planNow();
-  [...$('plan').querySelectorAll('tr')].forEach((r, i) => r.classList.toggle('cur', i === cur));
-  if ($('block')) block();
-}
-
-plan();
-if ($('block')) {
-  $('go').onclick = () => {
-    if (!active()) return start(sel);
-    sound();
-    if (S.rest != null) save({ id: S.id, end: now() + S.rest });
-    else if (left() <= 0) start(sel + 1);
-    else save({ id: S.id, rest: left() });
-  };
-  const shift = d => () => save(S.end != null ? { id: S.id, end: Math.max(now(), S.end) + d } : { id: S.id, rest: Math.max(0, S.rest + d) });
-  $('plus').onclick = shift(60);
-  $('minus').onclick = shift(-60);
-  $('reset').onclick = () => { if (confirm('Сбросить отсчёт блока?')) save({}) };
-  $('full').hidden = !document.fullscreenEnabled;
-  $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('block').requestFullscreen();
-}
-setInterval(tick, 250);
-tick();
-</script></body></html>
+</main><footer>Учебная игра. Сюжет и персонажи вымышлены, но часть новостей — о реальных событиях. Часть сообщений намеренно вводит в заблуждение.</footer></body></html>
